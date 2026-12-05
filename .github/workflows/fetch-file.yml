@@ -1,0 +1,18 @@
+name: Move Release File to Main
+on: workflow_dispatch
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release asset
+        run: curl -L "https://release-assets.githubusercontent.com/github-production-release-asset/1484165981/2dc3a065-cf7d-4f9e-91cf-80ef407da103?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-05T02%3A12%3A28Z&rscd=attachment%3B+filename%3Drunner.data&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-05T01%3A11%3A57Z&ske=2026-12-05T02%3A12%3A28Z&sks=b&skv=2018-11-09&sig=dGkQ1amK4S7rg0w1SUykCUQBj1T4kKGZgC2rtESTJ2Y%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjQzNDkxNywibmJmIjoxNzk2NDMzMTE3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.gBnYZYxU1HCaXsu0X_4sSVcXpL3W2IxSpi3Yy-8QDqU&response-content-disposition=attachment%3B%20filename%3Drunner.data&response-content-type=application%2Foctet-stream" -o "runner.data"
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add your-filename.ext
+          git commit -m "Add 40MB file"
+          git push
